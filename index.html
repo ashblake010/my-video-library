@@ -1,124 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <title>My Video Library</title>
-  <style>
-    :root { color-scheme: dark; --bg:#101114; --panel:#1b1d22; --muted:#a7aab3; --accent:#8b7cff; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:#f6f6f8; font:16px/1.45 system-ui, sans-serif; }
-    header { padding:26px clamp(18px,4vw,56px) 18px; border-bottom:1px solid #2b2d33; }
-    .top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    h1 { margin:0; font-size:clamp(25px,4vw,38px); letter-spacing:-.04em; }
-    .sub { margin:7px 0 0; color:var(--muted); }
-    .tools { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-    input { width:min(310px,75vw); padding:12px 15px; border:1px solid #3b3d45; border-radius:12px; background:#202228; color:white; font:inherit; }
-    main { width:min(1200px,100%); margin:auto; padding:28px clamp(18px,4vw,56px) 56px; }
-    .section-title { margin:0 0 17px; font-size:20px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:16px; }
-    .video-card { display:block; width:100%; text-align:left; padding:0; border:1px solid #30323a; border-radius:16px; overflow:hidden; background:var(--panel); color:inherit; cursor:pointer; font:inherit; }
-    .video-card:hover, .video-card:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .thumb { min-height:145px; display:grid; place-items:center; background:linear-gradient(135deg,#29243e,#171923 65%,#292d3b); }
-    .play { width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:#ffffff20; border:1px solid #ffffff55; font-size:25px; }
-    .meta { padding:14px 16px 16px; }
-    .meta strong { display:block; font-size:17px; }
-    .meta span { color:var(--muted); font-size:13px; }
-    .empty { color:var(--muted); padding:25px 0; }
-    .player-wrap { display:none; margin-top:28px; }
-    .player-wrap.active { display:block; }
-    .player-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
-    .player-head h2 { margin:0; font-size:20px; }
-    .close { border:1px solid #444650; background:#25272e; color:white; border-radius:10px; padding:9px 14px; font:inherit; cursor:pointer; }
-    .close:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .frame { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; }
-    iframe { width:100%; height:100%; border:0; }
-    footer { padding:0 20px 25px; text-align:center; color:#858994; font-size:12px; }
-    @media (max-width:600px) { header { padding-top:20px; } .player-head { align-items:flex-start; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>My Video Library</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--muted:#a7aab3;--accent:#8b7cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f6f6f8;font:16px/1.45 system-ui,sans-serif}
+header{padding:26px clamp(18px,4vw,56px) 18px;border-bottom:1px solid #2b2d33}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}
+.sub{margin:7px 0 0;color:var(--muted)}
+input{width:min(310px,75vw);padding:12px 15px;border:1px solid #3b3d45;border-radius:12px;background:#202228;color:white;font:inherit}
+main{width:min(1200px,100%);margin:auto;padding:28px clamp(18px,4vw,56px) 56px}
+.section-title{margin:0 0 17px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.video-card{display:block;width:100%;text-align:left;padding:0;border:1px solid #30323a;border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;cursor:pointer;font:inherit}
+.video-card:hover,.video-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.thumb{min-height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#29243e,#171923 65%,#292d3b)}
+.play{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#ffffff20;border:1px solid #ffffff55;font-size:25px}
+.meta{padding:14px 16px 16px}.meta strong{display:block;font-size:17px}.meta span{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:25px 0}
+.player-wrap{display:none;margin-top:28px}.player-wrap.active{display:block}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.player-head h2{margin:0;font-size:20px}
+.close{border:1px solid #444650;background:#25272e;color:white;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+iframe{width:100%;height:100%;border:0}
+footer{padding:0 20px 25px;text-align:center;color:#858994;font-size:12px}
+@media(max-width:600px){header{padding-top:20px}.player-head{align-items:flex-start}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="top">
-      <div>
-        <h1>My Video Library</h1>
-        <p class="sub">Your videos, ready to watch.</p>
-      </div>
-      <div class="tools">
-        <input id="search" type="search" placeholder="Search videos…" aria-label="Search videos">
-      </div>
-    </div>
-  </header>
-  <main>
-    <h2 class="section-title">Your collection</h2>
-    <div id="library" class="grid" aria-live="polite"></div>
-    <p id="empty" class="empty" hidden>No videos match your search.</p>
-    <section id="player" class="player-wrap" aria-label="Video player">
-      <div class="player-head">
-        <h2 id="playing-title">Now playing</h2>
-        <button class="close" id="close-player" type="button">Close player</button>
-      </div>
-      <div class="frame" id="frame"></div>
-    </section>
-  </main>
-  <footer>Private library interface · Videos are streamed by Bamboo Cloud.</footer>
-  <script>
-    // Add future videos by copying an item and changing title, duration and embedUrl.
-    const videos = [
-      {
-        title: "My first video",
-        duration: "8 seconds",
-        embedUrl: "https://cdn.bamboo-cloud.com/api/embed?id=0_wm46q4c2&uiconf_id=11688057&type=entry&iid=6b33ee0af98c82aed007d982&newPlayer=true"
-      }
-    ];
-
-    const library = document.getElementById("library");
-    const search = document.getElementById("search");
-    const empty = document.getElementById("empty");
-    const player = document.getElementById("player");
-    const frame = document.getElementById("frame");
-    const playingTitle = document.getElementById("playing-title");
-
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const matches = videos.filter(video => video.title.toLowerCase().includes(query));
-      library.innerHTML = "";
-      empty.hidden = matches.length !== 0;
-      for (const video of matches) {
-        const card = document.createElement("button");
-        card.className = "video-card";
-        card.type = "button";
-        card.innerHTML = `<div class="thumb"><span class="play" aria-hidden="true">▶</span></div>
-          <div class="meta"><strong></strong><span></span></div>`;
-        card.querySelector("strong").textContent = video.title;
-        card.querySelector(".meta span").textContent = video.duration || "Video";
-        card.addEventListener("click", () => openVideo(video));
-        library.appendChild(card);
-      }
-    }
-
-    function openVideo(video) {
-      playingTitle.textContent = video.title;
-      frame.replaceChildren();
-      const iframe = document.createElement("iframe");
-      iframe.src = video.embedUrl;
-      iframe.title = video.title;
-      iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-      iframe.allowFullscreen = true;
-      frame.appendChild(iframe);
-      player.classList.add("active");
-      player.scrollIntoView({behavior:"smooth", block:"start"});
-    }
-
-    function closeVideo() {
-      player.classList.remove("active");
-      frame.replaceChildren();
-    }
-
-    search.addEventListener("input", render);
-    document.getElementById("close-player").addEventListener("click", closeVideo);
-    render();
-  </script>
+<header><div class="top"><div><h1>My Video Library</h1><p class="sub">Your videos, ready to watch.</p></div><input id="search" type="search" placeholder="Search videos…" aria-label="Search videos"></div></header>
+<main>
+<h2 class="section-title">Your collection</h2>
+<div id="library" class="grid" aria-live="polite"></div>
+<p id="empty" class="empty" hidden>No videos match your search.</p>
+<section id="player" class="player-wrap" aria-label="Video player">
+<div class="player-head"><h2 id="playing-title">Now playing</h2><button class="close" id="close-player" type="button">Close player</button></div>
+<div class="frame" id="frame"></div>
+</section>
+</main>
+<footer>Videos are streamed by their hosting providers.</footer>
+<script>
+const videos=[
+{title:"My first video",duration:"8 seconds",embedUrl:"https://cdn.bamboo-cloud.com/api/embed?id=0_wm46q4c2&uiconf_id=11688057&type=entry&iid=6b33ee0af98c82aed007d982&newPlayer=true"},
+{title:"Test video",duration:"FileHost",embedUrl:"https://filehost.net/e/zRtgiqRn1EpH"}
+];
+const library=document.getElementById("library"),search=document.getElementById("search"),empty=document.getElementById("empty"),player=document.getElementById("player"),frame=document.getElementById("frame"),playingTitle=document.getElementById("playing-title");
+function render(){
+const query=search.value.trim().toLowerCase(),matches=videos.filter(v=>v.title.toLowerCase().includes(query));
+library.innerHTML="";empty.hidden=matches.length!==0;
+for(const video of matches){
+const card=document.createElement("button");card.className="video-card";card.type="button";
+card.innerHTML='<div class="thumb"><span class="play" aria-hidden="true">▶</span></div><div class="meta"><strong></strong><span></span></div>';
+card.querySelector("strong").textContent=video.title;card.querySelector(".meta span").textContent=video.duration||"Video";
+card.addEventListener("click",()=>openVideo(video));library.appendChild(card);
+}}
+function openVideo(video){
+playingTitle.textContent=video.title;frame.replaceChildren();
+const iframe=document.createElement("iframe");iframe.src=video.embedUrl;iframe.title=video.title;
+iframe.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";iframe.allowFullscreen=true;
+iframe.referrerPolicy="no-referrer-when-downgrade";frame.appendChild(iframe);
+player.classList.add("active");player.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeVideo(){player.classList.remove("active");frame.replaceChildren()}
+search.addEventListener("input",render);document.getElementById("close-player").addEventListener("click",closeVideo);render();
+</script>
 </body>
 </html>
