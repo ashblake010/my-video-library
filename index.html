@@ -44,18 +44,25 @@ footer{padding:0 20px 25px;text-align:center;color:#858994;font-size:12px}
 </main>
 <footer>Videos are streamed by their hosting providers.</footer>
 <script>
-const video={title:"Original 3GB video",duration:"FileHost · 3 GB",embedUrl:"https://filehost.net/e/CTJaJ3JomgWY"};
+const videos=[
+  {title:"Ramayana",duration:"FileHost · 3 GB",embedUrl:"https://filehost.net/e/CTJaJ3JomgWY"},
+  {title:"Doomsday",duration:"FileHost",embedUrl:"https://filehost.net/e/bjGIpT5aVAJ9"}
+];
 const library=document.getElementById("library"),player=document.getElementById("player"),frame=document.getElementById("frame"),playingTitle=document.getElementById("playing-title");
-const card=document.createElement("button");card.className="video-card";card.type="button";
-card.innerHTML='<div class="thumb"><span class="play" aria-hidden="true">▶</span></div><div class="meta"><strong></strong><span></span></div>';
-card.querySelector("strong").textContent=video.title;card.querySelector(".meta span").textContent=video.duration;
-card.addEventListener("click",openVideo);library.appendChild(card);
-function openVideo(){
-playingTitle.textContent=video.title;frame.replaceChildren();
-const iframe=document.createElement("iframe");iframe.src=video.embedUrl;iframe.title=video.title;
-iframe.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";iframe.allowFullscreen=true;
-iframe.referrerPolicy="no-referrer-when-downgrade";frame.appendChild(iframe);
-player.classList.add("active");player.scrollIntoView({behavior:"smooth",block:"start"});
+videos.forEach(video=>{
+  const card=document.createElement("button");card.className="video-card";card.type="button";
+  card.innerHTML='<div class="thumb"><span class="play" aria-hidden="true">▶</span></div><div class="meta"><strong></strong><span></span></div>';
+  card.querySelector("strong").textContent=video.title;
+  card.querySelector(".meta span").textContent=video.duration;
+  card.addEventListener("click",()=>openVideo(video));
+  library.appendChild(card);
+});
+function openVideo(video){
+  playingTitle.textContent=video.title;frame.replaceChildren();
+  const iframe=document.createElement("iframe");iframe.src=video.embedUrl;iframe.title=video.title;
+  iframe.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";iframe.allowFullscreen=true;
+  iframe.referrerPolicy="no-referrer-when-downgrade";frame.appendChild(iframe);
+  player.classList.add("active");player.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function closeVideo(){player.classList.remove("active");frame.replaceChildren()}
 document.getElementById("close-player").addEventListener("click",closeVideo);
